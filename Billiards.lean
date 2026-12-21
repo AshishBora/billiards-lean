@@ -3,3 +3,7 @@ import Billiards.ToricRefraction.UniversalVertex
 import Billiards.ToricRefraction.NonEnsnaringCriteria
 import Billiards.ToricRefraction.CompleteMinusEdge
 import Billiards.ToricRefraction.SpiderDisproof
+import Billiards.GridBilliards.Defs
+import Billiards.GridBilliards.ParityAndTopology
+import Billiards.GridBilliards.AllGeneraBounds
+import Billiards.GridBilliards.ZhuConjectures

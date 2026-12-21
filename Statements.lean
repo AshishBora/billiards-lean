@@ -79,3 +79,99 @@ to verify zero `sorry`s and standard Lean 4 axioms only (`[propext, Classical.ch
 
 #check @Billiards.ToricRefraction.SpiderDisproof.disproof_conjecture_9_1
 #print axioms Billiards.ToricRefraction.SpiderDisproof.disproof_conjecture_9_1
+
+-- ============================================================================
+-- Part II: Grid-Polygon Billiards (Square Grid G_4 & Triangular Grid G_3)
+-- ============================================================================
+
+-- Lemma 1: Single-Pane Gluing–Transposition Principle (Abstract, G_4, and G_3)
+#check @Billiards.GridBilliards.FinPerm.cycleCount_glue_diff
+#print axioms Billiards.GridBilliards.FinPerm.cycleCount_glue_diff
+
+#check @Billiards.GridBilliards.FinPerm.cycleCount_glue_same
+#print axioms Billiards.GridBilliards.FinPerm.cycleCount_glue_same
+
+#check @Billiards.GridBilliards.FinPerm.cycleCount_glue_pm_one
+#print axioms Billiards.GridBilliards.FinPerm.cycleCount_glue_pm_one
+
+#check @Billiards.GridBilliards.SqAssembly.sq_no_interior_loop
+#print axioms Billiards.GridBilliards.SqAssembly.sq_no_interior_loop
+
+#check @Billiards.GridBilliards.SqAssembly.cycleCount_glueEdge_pm_one
+#print axioms Billiards.GridBilliards.SqAssembly.cycleCount_glueEdge_pm_one
+
+#check @Billiards.GridBilliards.TriAssembly.tri_no_interior_loop
+#print axioms Billiards.GridBilliards.TriAssembly.tri_no_interior_loop
+
+#check @Billiards.GridBilliards.TriAssembly.cycleCount_glueEdge_pm_one
+#print axioms Billiards.GridBilliards.TriAssembly.cycleCount_glueEdge_pm_one
+
+-- Theorem 1: Exact Parity & Winding Identities (Both Grids, Arbitrary h ≥ 0) + Ergodicity Obstruction
+#check @Billiards.GridBilliards.sq_parity_law
+#print axioms Billiards.GridBilliards.sq_parity_law
+
+#check @Billiards.GridBilliards.sq_ergodic_parity_obstruction
+#print axioms Billiards.GridBilliards.sq_ergodic_parity_obstruction
+
+#check @Billiards.GridBilliards.sq_cycle_winding_and_len
+#print axioms Billiards.GridBilliards.sq_cycle_winding_and_len
+
+#check @Billiards.GridBilliards.sq_total_winding
+#print axioms Billiards.GridBilliards.sq_total_winding
+
+#check @Billiards.GridBilliards.tri_parity_law
+#print axioms Billiards.GridBilliards.tri_parity_law
+
+#check @Billiards.GridBilliards.tri_ergodic_parity_obstruction
+#print axioms Billiards.GridBilliards.tri_ergodic_parity_obstruction
+
+#check @Billiards.GridBilliards.tri_cycle_min_len
+#print axioms Billiards.GridBilliards.tri_cycle_min_len
+
+-- Theorem 2: Sharp Dual-Betti Topological Upper Bound (Both Grids, Arbitrary h ≥ 0)
+#check @Billiards.GridBilliards.sq_dual_betti_bound
+#print axioms Billiards.GridBilliards.sq_dual_betti_bound
+
+#check @Billiards.GridBilliards.tri_dual_betti_bound
+#print axioms Billiards.GridBilliards.tri_dual_betti_bound
+
+#check @Billiards.GridBilliards.dual_betti_euler_bound
+#print axioms Billiards.GridBilliards.dual_betti_euler_bound
+
+-- Theorem 3: Universal All-Genera Sharp Area & Perimeter Bounds + Kernel-Verified Witnesses
+#check @Billiards.GridBilliards.sq_universal_all_genera_bounds
+#print axioms Billiards.GridBilliards.sq_universal_all_genera_bounds
+
+#check @Billiards.GridBilliards.tri_universal_all_genera_bounds
+#print axioms Billiards.GridBilliards.tri_universal_all_genera_bounds
+
+#check @Billiards.GridBilliards.sqUnitSquare_sharp
+#print axioms Billiards.GridBilliards.sqUnitSquare_sharp
+
+#check @Billiards.GridBilliards.sqTwoByTwo_sharp
+#print axioms Billiards.GridBilliards.sqTwoByTwo_sharp
+
+#check @Billiards.GridBilliards.sqDiagPair_sharp
+#print axioms Billiards.GridBilliards.sqDiagPair_sharp
+
+#check @Billiards.GridBilliards.sqThreeByThreeRing_sharp
+#print axioms Billiards.GridBilliards.sqThreeByThreeRing_sharp
+
+#check @Billiards.GridBilliards.triUnitTriangle_sharp
+#print axioms Billiards.GridBilliards.triUnitTriangle_sharp
+
+#check @Billiards.GridBilliards.triUnitHexagon_sharp
+#print axioms Billiards.GridBilliards.triUnitHexagon_sharp
+
+#check @Billiards.GridBilliards.ringOf6Hexagons_sharp
+#print axioms Billiards.GridBilliards.ringOf6Hexagons_sharp
+
+-- Theorem 4: Partial Resolution & Infinite All-Genera Simultaneous Equality Family for Zhu 4.3 & 4.4
+#check @Billiards.GridBilliards.zhu_conj_4_4_one_pane_reducible
+#print axioms Billiards.GridBilliards.zhu_conj_4_4_one_pane_reducible
+
+#check @Billiards.GridBilliards.zhu_conj_4_3_outer_one_pane_reducible
+#print axioms Billiards.GridBilliards.zhu_conj_4_3_outer_one_pane_reducible
+
+#check @Billiards.GridBilliards.ringChain_simultaneous_equality
+#print axioms Billiards.GridBilliards.ringChain_simultaneous_equality
