@@ -1,0 +1,6 @@
+name = "billiards-lean"
+version = "0.1.0"
+defaultTargets = ["Billiards"]
+
+[[lean_lib]]
+name = "Billiards"
