@@ -175,3 +175,109 @@ to verify zero `sorry`s and standard Lean 4 axioms only (`[propext, Classical.ch
 
 #check @Billiards.GridBilliards.ringChain_simultaneous_equality
 #print axioms Billiards.GridBilliards.ringChain_simultaneous_equality
+
+-- ============================================================================
+-- Part III: Rational No-Slip Billiards (GL(3, Q) & GL(3, Q(√3)))
+-- ============================================================================
+
+-- Foundations: Irrationality of √2 and √3 over Q
+#check @Billiards.NoSlip.Q.sq_ne_two
+#print axioms Billiards.NoSlip.Q.sq_ne_two
+
+#check @Billiards.NoSlip.Q.sq_ne_three
+#print axioms Billiards.NoSlip.Q.sq_ne_three
+
+-- Theorem 1: Physical No-Slip Collision Matrix, Energy Invariance, Two-Wall Trace & Cayley–Hamilton
+#check @Billiards.NoSlip.R_phys_sq
+#print axioms Billiards.NoSlip.R_phys_sq
+
+#check @Billiards.NoSlip.R_phys_det
+#print axioms Billiards.NoSlip.R_phys_det
+
+#check @Billiards.NoSlip.R_phys_tr
+#print axioms Billiards.NoSlip.R_phys_tr
+
+#check @Billiards.NoSlip.R_phys_energy
+#print axioms Billiards.NoSlip.R_phys_energy
+
+#check @Billiards.NoSlip.twoWall_det
+#print axioms Billiards.NoSlip.twoWall_det
+
+#check @Billiards.NoSlip.twoWall_tr
+#print axioms Billiards.NoSlip.twoWall_tr
+
+#check @Billiards.NoSlip.twoWall_cayley_hamilton
+#print axioms Billiards.NoSlip.twoWall_cayley_hamilton
+
+-- Theorem 2: Monic Chebyshev Trace Identity, Rational Root Theorem & Rational Crystallographic Collapse
+#check @Billiards.NoSlip.chebPoly_monic
+#print axioms Billiards.NoSlip.chebPoly_monic
+
+#check @Billiards.NoSlip.rational_root_monic
+#print axioms Billiards.NoSlip.rational_root_monic
+
+#check @Billiards.NoSlip.twoWall_tr_pow
+#print axioms Billiards.NoSlip.twoWall_tr_pow
+
+#check @Billiards.NoSlip.twoWall_ne_id
+#print axioms Billiards.NoSlip.twoWall_ne_id
+
+#check @Billiards.NoSlip.twoWall_sq_eq_id_iff
+#print axioms Billiards.NoSlip.twoWall_sq_eq_id_iff
+
+#check @Billiards.NoSlip.twoWall_cube_eq_id_iff
+#print axioms Billiards.NoSlip.twoWall_cube_eq_id_iff
+
+#check @Billiards.NoSlip.rational_crystallographic_collapse
+#print axioms Billiards.NoSlip.rational_crystallographic_collapse
+
+#check @Billiards.NoSlip.uniform_disk_strip_infinite_order
+#print axioms Billiards.NoSlip.uniform_disk_strip_infinite_order
+
+#check @Billiards.NoSlip.uniform_disk_corner_infinite_order
+#print axioms Billiards.NoSlip.uniform_disk_corner_infinite_order
+
+#check @Billiards.NoSlip.wedge_120_no_rational_finite_order
+#print axioms Billiards.NoSlip.wedge_120_no_rational_finite_order
+
+-- Theorem 3: Universal γ-Independent Strip Conservation Law, Boundedness & Rational Periodicity Dichotomy
+#check @Billiards.NoSlip.stripInvariant_conserved
+#print axioms Billiards.NoSlip.stripInvariant_conserved
+
+#check @Billiards.NoSlip.strip_energy_conserved
+#print axioms Billiards.NoSlip.strip_energy_conserved
+
+#check @Billiards.NoSlip.strip_boundedness
+#print axioms Billiards.NoSlip.strip_boundedness
+
+#check @Billiards.NoSlip.strip_rational_periodicity_iff
+#print axioms Billiards.NoSlip.strip_rational_periodicity_iff
+
+-- Theorem 4: Universal (-1)^m Spatial Return Slope & Automatic Odd-Cycle Involution
+#check @Billiards.NoSlip.cross_dot_identity
+#print axioms Billiards.NoSlip.cross_dot_identity
+
+#check @Billiards.NoSlip.legSlopeRaw_eq_legSlope
+#print axioms Billiards.NoSlip.legSlopeRaw_eq_legSlope
+
+#check @Billiards.NoSlip.cycle_return_slope_eq_neg_one_pow
+#print axioms Billiards.NoSlip.cycle_return_slope_eq_neg_one_pow
+
+#check @Billiards.NoSlip.odd_cycle_affine_involution
+#print axioms Billiards.NoSlip.odd_cycle_affine_involution
+
+-- Theorem 5: Rational Polygon Group Rigidity & Exact Finite Groups (G_rect(1) ≅ S₄, G_3(1/2) ≅ V₄, G_3(2) ≅ S₄)
+#check @Billiards.NoSlip.rectangle_group_finite_iff_one
+#print axioms Billiards.NoSlip.rectangle_group_finite_iff_one
+
+#check @Billiards.NoSlip.rectGroup24_closed_and_profile
+#print axioms Billiards.NoSlip.rectGroup24_closed_and_profile
+
+#check @Billiards.NoSlip.eq_triangle_rational_finite_iff
+#print axioms Billiards.NoSlip.eq_triangle_rational_finite_iff
+
+#check @Billiards.NoSlip.triGroup4_closed_and_word
+#print axioms Billiards.NoSlip.triGroup4_closed_and_word
+
+#check @Billiards.NoSlip.triGroup24_closed_and_profile
+#print axioms Billiards.NoSlip.triGroup24_closed_and_profile

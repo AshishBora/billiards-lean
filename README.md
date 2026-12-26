@@ -1,6 +1,6 @@
 # `billiards-lean`
 
-Zero-dependency Lean 4 (`v4.23.0`) formalization of two combinatorial billiards theories:
+Zero-dependency Lean 4 (`v4.23.0`) formalization of three mathematical billiards theories:
 
 - **Part I — Toric Combinatorial Refraction Billiards** (`Billiards/ToricRefraction/`): complete
   resolution and disproofs of open conjectures on ensnaring and revolutionary toric refraction graphs
@@ -11,6 +11,12 @@ Zero-dependency Lean 4 (`v4.23.0`) formalization of two combinatorial billiards 
   bounds on both the square grid $\mathcal{G}_4$ and equilateral triangular grid $\mathcal{G}_3$,
   and partial resolution + infinite all-genera simultaneous equality family for Zhu's Conjectures
   4.3 and 4.4.
+- **Part III — Rational No-Slip Billiards** (`Billiards/NoSlip/`): exact $GL(3, \mathbb{Q})$ /
+  $GL(3, \mathbb{Q}(\sqrt{3}))$ formalization of 2D elastic no-slip collisions, sharp rational
+  crystallographic collapse eliminating orders $k \in \{4, 6\}$ and all $k \ge 4$ via monic
+  Chebyshev polynomials, the universal $\gamma$-independent strip conservation law and rational
+  periodicity dichotomy, the universal $(-1)^m$ spatial return slope, and exact finite polygon
+  velocity groups $G_{\mathrm{rect}}(1) \cong S_4$, $G_3(1/2) \cong V_4$, and $G_3(2) \cong S_4$.
 
 ---
 
@@ -86,6 +92,45 @@ Zero-dependency Lean 4 (`v4.23.0`) formalization of two combinatorial billiards 
      $h \ge 1$ that $A = 36h$, $I = 43h - 1$, $L_{\mathrm{out}} = 16h + 2$, $L_{\mathrm{in}} = 6h$,
      and $c = 7h + 1$, achieving **simultaneous exact equality** in Zhu Conjecture 4.3, Zhu
      Conjecture 4.4, and Theorem 2!
+
+---
+
+### Part III: Rational No-Slip Billiards (`Billiards/NoSlip/`)
+
+10. **`Billiards/NoSlip/Rat.lean`** — Canonical reduced rational field `Q`, ordered-field lemmas,
+    `Lean.Grind.Field Q` + `IsCharP Q 0`, and irrationality of $\sqrt{2}$ and $\sqrt{3}$
+    (`Q.sq_ne_two`, `Q.sq_ne_three`).
+11. **`Billiards/NoSlip/Mat3.lean`** — Polymorphic 9-field `Mat3 R` and `Vec3 R` with full ring,
+    trace, determinant (`det_mul`, `det_outer_sub_id`), and rank-1 outer-product algebra.
+12. **`Billiards/NoSlip/Collision.lean`** — **Theorem 1:**
+    - Physical no-slip collision involution (`R_phys_sq`), determinant (`R_phys_det`), trace
+      (`R_phys_tr`), kinetic energy conservation (`R_phys_energy`), two-wall determinant
+      (`twoWall_det`), exact trace formula (`twoWall_tr`), and Cayley–Hamilton identity
+      (`twoWall_cayley_hamilton`).
+13. **`Billiards/NoSlip/ChebyshevNiven.lean`** — **Theorem 2 (Sharp Rational Crystallographic Collapse):**
+    - Monic integer Chebyshev polynomials (`chebPoly_monic`), Rational Root Theorem for monic
+      integer polynomials (`rational_root_monic`), Chebyshev trace identity (`twoWall_tr_pow`),
+      distinct-wall non-triviality (`twoWall_ne_id`), exact order-2/3 characterizations
+      (`twoWall_sq_eq_id_iff`, `twoWall_cube_eq_id_iff`), and complete classification eliminating
+      $k = 4$, $k = 6$, and all $k \ge 4$ (`rational_crystallographic_collapse`), with corollaries
+      `uniform_disk_strip_infinite_order`, `uniform_disk_corner_infinite_order`, and
+      `wedge_120_no_rational_finite_order`.
+14. **`Billiards/NoSlip/Strip.lean`** — **Theorem 3 (Universal Strip Conservation Law & Dichotomy):**
+    - Universal $\gamma$-independent invariant $\mathcal{J} = x + \frac{W}{2v_y}(v_x + u)$
+      (`stripInvariant_conserved`), energy conservation (`strip_energy_conserved`), sharp rational
+      boundedness (`strip_boundedness`), and complete rational periodicity dichotomy
+      (`strip_rational_periodicity_iff`: $\gamma \in \{1/3, 1, 3\}$ vs. no nonzero periodic orbits).
+15. **`Billiards/NoSlip/SpatialSlope.lean`** — **Theorem 4 (Universal $(-1)^m$ Spatial Return Slope):**
+    - 2D cross-product identity (`cross_dot_identity`), leg Jacobian simplification
+      (`legSlopeRaw_eq_legSlope`), telescoping return slope (`cycle_return_slope_eq_neg_one_pow`),
+      and automatic odd-cycle involution (`odd_cycle_affine_involution`).
+16. **`Billiards/NoSlip/PolygonGroups.lean`** — **Theorem 5 (Rational Polygon Rigidity & Exact Finite Groups):**
+    - Rectangle rational rigidity (`rectangle_group_finite_iff_one`) and exact 24-element group
+      $G_{\mathrm{rect}}(1) \cong S_4$ (`rectGroup24_closed_and_profile`, order profile `(1, 9, 8, 6)`).
+    - Exact quadratic field `QSqrt3` ($\mathbb{Q}(\sqrt{3})$), equilateral-triangle rational rigidity
+      (`eq_triangle_rational_finite_iff`: $\gamma \in \{1/2, 2\}$), exact 4-element group
+      $G_3(1/2) \cong V_4$ with $R_{240} R_{120} R_0 = I_3$ (`triGroup4_closed_and_word`), and exact
+      24-element group $G_3(2) \cong S_4$ (`triGroup24_closed_and_profile`, order profile `(1, 9, 8, 6)`).
 
 ---
 

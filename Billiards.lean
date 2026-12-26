@@ -7,3 +7,4 @@ import Billiards.GridBilliards.Defs
 import Billiards.GridBilliards.ParityAndTopology
 import Billiards.GridBilliards.AllGeneraBounds
 import Billiards.GridBilliards.ZhuConjectures
+import Billiards.NoSlip
