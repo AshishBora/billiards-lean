@@ -644,20 +644,89 @@ theorem uniform_disk_corner_infinite_order :
   · exact absurd h2 (by decide)
   · exact absurd h3 (by decide)
 
-/-- **Corollary 2(c):** In a `120°` wedge (`c_α = 1/2`), NO rational `γ > 0` yields finite order. -/
-theorem wedge_120_no_rational_finite_order {c1 s1 c2 s2 g : Q}
-    (hc1 : c1 * c1 + s1 * s1 = 1) (hc2 : c2 * c2 + s2 * s2 = 1)
-    (hca : c1 * c2 + s1 * s2 = 1 / 2) (hg : 0 < g) :
-    ∀ k, 1 ≤ k → twoWall c1 s1 c2 s2 g ^ k ≠ Mat3.id := by
-  intro k hk hpow
-  have hdist : c1 * c2 + s1 * s2 < 1 := by rw [hca]; decide
-  have h := (rational_crystallographic_collapse hc1 hc2 hdist hg).1.mp ⟨k, hk, hpow⟩
-  rw [hca] at h
-  rcases h with h1 | h2 | h3
-  · rw [h1] at hg; exact absurd hg (by decide)
-  · have h0 : g = 0 := by grind
-    rw [h0] at hg; exact absurd hg (by decide)
-  · have hneg : g = -(2 / 3) := by grind
-    rw [hneg] at hg; exact absurd hg (by decide)
+/-- **Parameter-Level Rational Crystallographic Collapse (All Rational `c_α ∈ [-1, 1)`):**
+Without requiring rational unit normals `(c_i, s_i) ∈ ℚ²` (which only exist for Pythagorean angles),
+for EVERY rational `c_α ∈ [-1, 1)` and `γ > 0`, the Chebyshev trace equation `C_k(x(c_α, γ)) = 2`
+holds for some `k ≥ 1` if and only if `γ = -c_α` (`k = 2`), `γ = 1 - 2 c_α` (`k = 3`), or
+`3 γ = -1 - 2 c_α` (`k = 3`). -/
+theorem chebyshev_collapse_param {ca g : Q}
+    (hlo : -1 ≤ ca) (hhi : ca < 1) (hg : 0 < g) :
+    (∃ k, 1 ≤ k ∧ evalQ (chebPoly k) (twoWallParam ca g) = 2) ↔
+      (g = -ca ∨ g = 1 - 2 * ca ∨ 3 * g = -1 - 2 * ca) := by
+  have h1g_pos : 0 < 1 + g := Q.add_pos (by decide) hg
+  have h1g_ne : 1 + g ≠ 0 := Q.ne_of_gt h1g_pos
+  constructor
+  · rintro ⟨k, hk, hev⟩
+    let x := twoWallParam ca g
+    have hroot : evalQ (subConst (chebPoly k) 2) x = 0 := by
+      rw [evalQ_subConst]; change evalQ (chebPoly k) x - 2 = 0; grind
+    obtain ⟨z, hz⟩ := rational_root_monic (isMonic_subConst (chebPoly_monic k hk) 2) hroot
+    have hσ_lo : -1 < halfAngleCos ca g := by
+      unfold halfAngleCos
+      have hnum : -(1 + g) < ca + g := by
+        have hpos2g : (0 : Q) < 2 * g := Q.mul_pos (by decide) hg
+        have hsub : (ca + g) - (-(1 + g)) = (ca - (-1)) + 2 * g := by grind
+        rw [← Q.sub_pos, hsub]
+        exact Q.lt_of_lt_of_le hpos2g (by
+          have h := Q.add_le_add_right (Q.sub_nonneg.mpr hlo) (2 * g)
+          rw [Q.zero_add] at h
+          exact h)
+      have hdiv := Q.div_lt_div_of_pos_right hnum h1g_pos
+      have hl : -(1 + g) / (1 + g) = -1 := by grind
+      rw [hl] at hdiv
+      exact hdiv
+    have hσ_hi : halfAngleCos ca g < 1 := by
+      unfold halfAngleCos
+      have hnum : ca + g < 1 + g := Q.add_lt_add_right hhi g
+      have hdiv := Q.div_lt_div_of_pos_right hnum h1g_pos
+      rw [Q.div_self h1g_ne] at hdiv
+      exact hdiv
+    have hsq_lt : halfAngleCos ca g * halfAngleCos ca g < 1 := sq_lt_one_of_bounds hσ_lo hσ_hi
+    have hsq_nn : 0 ≤ halfAngleCos ca g * halfAngleCos ca g := Q.sq_nonneg _
+    have hx_ge : (-2 : Q) ≤ x := by
+      rw [← Q.sub_nonneg]
+      have heq : x - (-2) = 4 * (halfAngleCos ca g * halfAngleCos ca g) := by
+        dsimp only [x, twoWallParam]; grind
+      rw [heq]; exact Q.mul_nonneg (by decide) hsq_nn
+    have hx_lt : x < 2 := by
+      rw [← Q.sub_pos]
+      have heq : 2 - x = 4 * (1 - halfAngleCos ca g * halfAngleCos ca g) := by
+        dsimp only [x, twoWallParam]; grind
+      rw [heq]; exact Q.mul_pos (by decide) (Q.sub_pos.mpr hsq_lt)
+    rw [hz] at hx_ge hx_lt
+    have hz_ge : (-2 : Int) ≤ z := by rw [Q.le_def] at hx_ge; change (-2 : Int) * 1 ≤ z * 1 at hx_ge; omega
+    have hz_lt : z < 2 := by rw [Q.lt_def] at hx_lt; change z * 1 < 2 * 1 at hx_lt; omega
+    have hcases : z = -2 ∨ z = -1 ∨ z = 0 ∨ z = 1 := by omega
+    rcases hcases with rfl | rfl | rfl | rfl
+    · left
+      have hsq : halfAngleCos ca g * halfAngleCos ca g = 0 := by
+        have : twoWallParam ca g = -2 := hz; unfold twoWallParam at this; grind
+      have hσ0 : halfAngleCos ca g = 0 := by rcases Q.mul_eq_zero.mp hsq with h0 | h0 <;> exact h0
+      unfold halfAngleCos at hσ0; grind
+    · right
+      have hfac : (2 * halfAngleCos ca g - 1) * (2 * halfAngleCos ca g + 1) = 0 := by
+        have : twoWallParam ca g = -1 := hz; unfold twoWallParam at this; grind
+      rcases Q.mul_eq_zero.mp hfac with hm | hp
+      · left; unfold halfAngleCos at hm; grind
+      · right; unfold halfAngleCos at hp; grind
+    · exfalso
+      have hsq2 : (2 * halfAngleCos ca g) * (2 * halfAngleCos ca g) = 2 := by
+        have : twoWallParam ca g = 0 := hz; unfold twoWallParam at this; grind
+      exact Q.sq_ne_two _ hsq2
+    · exfalso
+      have hsq3 : (2 * halfAngleCos ca g) * (2 * halfAngleCos ca g) = 3 := by
+        have : twoWallParam ca g = 1 := hz; unfold twoWallParam at this; grind
+      exact Q.sq_ne_three _ hsq3
+  · rintro (h1 | h2 | h3)
+    · refine ⟨2, by omega, ?_⟩
+      rw [evalQ_chebPoly_two]; unfold twoWallParam halfAngleCos; grind
+    · refine ⟨3, by omega, ?_⟩
+      rw [evalQ_chebPoly_succ_succ 1, evalQ_chebPoly_two, evalQ_chebPoly_one]
+      have hx : twoWallParam ca g = -1 := by unfold twoWallParam halfAngleCos; grind
+      rw [hx]; decide
+    · refine ⟨3, by omega, ?_⟩
+      rw [evalQ_chebPoly_succ_succ 1, evalQ_chebPoly_two, evalQ_chebPoly_one]
+      have hx : twoWallParam ca g = -1 := by unfold twoWallParam halfAngleCos; grind
+      rw [hx]; decide
 
 end Billiards.NoSlip

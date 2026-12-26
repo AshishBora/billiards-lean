@@ -228,6 +228,9 @@ to verify zero `sorry`s and standard Lean 4 axioms only (`[propext, Classical.ch
 #check @Billiards.NoSlip.twoWall_cube_eq_id_iff
 #print axioms Billiards.NoSlip.twoWall_cube_eq_id_iff
 
+#check @Billiards.NoSlip.chebyshev_collapse_param
+#print axioms Billiards.NoSlip.chebyshev_collapse_param
+
 #check @Billiards.NoSlip.rational_crystallographic_collapse
 #print axioms Billiards.NoSlip.rational_crystallographic_collapse
 

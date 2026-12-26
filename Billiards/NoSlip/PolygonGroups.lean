@@ -942,4 +942,155 @@ theorem triGroup24_closed_and_profile :
   · rw [hcount 3, hc3]
   · rw [hcount 4, hc4]
 
+/-! ## Section 4: Non-Vacuous 120° Wedge (`c_α = +1/2`) over `ℚ(√3)` -/
+
+/-- Wall collision matrix at `60°` (`n = (1/2, √3/2)`) over `ℚ(√3)`. Together with `triR0`
+(`n = (1, 0)`), these form a genuine `120°` interior wedge with normal dot product `c_α = 1/2`. -/
+def wedge120R60 (g : Q) : Mat3 QSqrt3 := R_physQS3 ⟨1 / 2, 0⟩ ⟨0, 1 / 2⟩ g
+
+/-- Two-wall return map `M_{120°}(γ) = R_{60°}(γ) R_{0°}(γ) ∈ GL(3, ℚ(√3))` for the `120°` wedge. -/
+def wedge120M (g : Q) : Mat3 QSqrt3 := wedge120R60 g * triR0 g
+
+private def wedge120MNum (g : Q) : Mat3 QSqrt3 :=
+  ⟨⟨2 * g * g + g - 1, 0⟩,
+   ⟨0, -1 - 3 * g⟩,
+   ⟨0, -2 * g * g⟩,
+   ⟨0, 1 + g⟩,
+   ⟨2 * g * g + 3 * g - 1, 0⟩,
+   ⟨-4 * g - 2 * g * g, 0⟩,
+   ⟨0, 2 + 2 * g⟩,
+   ⟨2 * g - 2, 0⟩,
+   ⟨2 * g * g + 2, 0⟩⟩
+
+private theorem wedge120M_tr {g : Q} (hg : 0 < g) :
+    (wedge120M g).tr = QSqrt3.ofQ (1 + twoWallParam (1 / 2) g) := by
+  have h1g : 1 + g ≠ 0 := Q.ne_of_gt (Q.add_pos (by decide) hg)
+  simp only [wedge120M, wedge120R60, triR0, R_physQS3, twoWallParam, halfAngleCos,
+    Mat3.mul_def, Mat3.mul, Mat3.sub_def, Mat3.sub, Mat3.smul_def, Mat3.smul,
+    Mat3.outer, Mat3.id, Mat3.tr,
+    QSqrt3.add_def, QSqrt3.add, QSqrt3.sub_def, QSqrt3.sub, QSqrt3.neg_def, QSqrt3.neg,
+    QSqrt3.mul_def, QSqrt3.mul, QSqrt3.zero_def, QSqrt3.one_def, QSqrt3.ofQ]
+  congr 1 <;> grind
+
+private theorem wedge120M_sq_tr {g : Q} (hg : 0 < g) :
+    (wedge120M g ^ 2).tr =
+      QSqrt3.ofQ (1 + (twoWallParam (1 / 2) g * twoWallParam (1 / 2) g - 2)) := by
+  have h1g : 1 + g ≠ 0 := Q.ne_of_gt (Q.add_pos (by decide) hg)
+  have hpow2 : wedge120M g ^ 2 = wedge120M g * wedge120M g := by
+    change (Mat3.id * wedge120M g) * wedge120M g = wedge120M g * wedge120M g
+    rw [mat3QS3_id_mul]
+  rw [hpow2]
+  simp only [wedge120M, wedge120R60, triR0, R_physQS3, twoWallParam, halfAngleCos,
+    Mat3.mul_def, Mat3.mul, Mat3.sub_def, Mat3.sub, Mat3.smul_def, Mat3.smul,
+    Mat3.outer, Mat3.id, Mat3.tr,
+    QSqrt3.add_def, QSqrt3.add, QSqrt3.sub_def, QSqrt3.sub, QSqrt3.neg_def, QSqrt3.neg,
+    QSqrt3.mul_def, QSqrt3.mul, QSqrt3.zero_def, QSqrt3.one_def, QSqrt3.ofQ]
+  congr 1 <;> grind
+
+private theorem wedge120M_eq_scaled_num {g : Q} (hg : 0 < g) :
+    wedge120M g = QSqrt3.ofQ (1 / (2 * (1 + g) * (1 + g))) • wedge120MNum g := by
+  have h1g : 1 + g ≠ 0 := Q.ne_of_gt (Q.add_pos (by decide) hg)
+  simp only [wedge120M, wedge120R60, triR0, R_physQS3, wedge120MNum,
+    Mat3.mul_def, Mat3.mul, Mat3.sub_def, Mat3.sub, Mat3.smul_def, Mat3.smul,
+    Mat3.outer, Mat3.id,
+    QSqrt3.add_def, QSqrt3.add, QSqrt3.sub_def, QSqrt3.sub, QSqrt3.neg_def, QSqrt3.neg,
+    QSqrt3.mul_def, QSqrt3.mul, QSqrt3.zero_def, QSqrt3.one_def, QSqrt3.ofQ]
+  congr 1 <;> (congr 1 <;> grind)
+
+private theorem wedge120MNum_cayley_hamilton (g : Q) :
+    let N := wedge120MNum g
+    let s := 2 * (1 + g) * (1 + g)
+    let c := 6 * g * g + 4 * g
+    N * N * N =
+      QSqrt3.ofQ c • (N * N) - QSqrt3.ofQ (c * s) • N +
+      QSqrt3.ofQ (s * s * s) • (Mat3.id : Mat3 QSqrt3) := by
+  intro N s c
+  simp only [N, s, c, wedge120MNum,
+    Mat3.mul_def, Mat3.mul, Mat3.add_def, Mat3.add, Mat3.sub_def, Mat3.sub,
+    Mat3.smul_def, Mat3.smul, Mat3.id,
+    QSqrt3.add_def, QSqrt3.add, QSqrt3.sub_def, QSqrt3.sub, QSqrt3.mul_def, QSqrt3.mul,
+    QSqrt3.zero_def, QSqrt3.one_def, QSqrt3.ofQ]
+  congr 1 <;> (congr 1 <;> grind)
+
+private theorem wedge120M_cayley_hamilton {g : Q} (hg : 0 < g) :
+    let M := wedge120M g
+    let x := twoWallParam (1 / 2) g
+    M ^ 3 = QSqrt3.ofQ (x + 1) • (M ^ 2) - QSqrt3.ofQ (x + 1) • M + Mat3.id := by
+  intro M x
+  have h1g : 1 + g ≠ 0 := Q.ne_of_gt (Q.add_pos (by decide) hg)
+  have hpow2 : M ^ 2 = M * M := by
+    change (Mat3.id * M) * M = M * M; rw [mat3QS3_id_mul]
+  have hpow3 : M ^ 3 = (M * M) * M := by
+    change (M ^ 2) * M = (M * M) * M; rw [hpow2]
+  rw [hpow3, hpow2]
+  have hM : M = QSqrt3.ofQ (1 / (2 * (1 + g) * (1 + g))) • wedge120MNum g :=
+    wedge120M_eq_scaled_num hg
+  rw [hM]
+  have hN := wedge120MNum_cayley_hamilton g
+  dsimp only at hN
+  simp only [mat3QS3_smul_mul, mat3QS3_mul_smul, mat3QS3_smul_smul]
+  rw [hN]
+  generalize wedge120MNum g * wedge120MNum g = N2
+  generalize wedge120MNum g = N1
+  cases N2; cases N1
+  simp only [x, twoWallParam, halfAngleCos,
+    Mat3.add_def, Mat3.add, Mat3.sub_def, Mat3.sub, Mat3.smul_def, Mat3.smul, Mat3.id,
+    QSqrt3.add_def, QSqrt3.add, QSqrt3.sub_def, QSqrt3.sub, QSqrt3.mul_def, QSqrt3.mul,
+    QSqrt3.zero_def, QSqrt3.one_def, QSqrt3.ofQ]
+  congr 1 <;> (congr 1 <;> grind)
+
+private theorem wedge120M_tr_pow {g : Q} (hg : 0 < g) (n : Nat) :
+    (wedge120M g ^ n).tr = QSqrt3.ofQ (1 + evalQ (chebPoly n) (twoWallParam (1 / 2) g)) := by
+  let M := wedge120M g
+  let x := twoWallParam (1 / 2) g
+  have hM3 : M ^ 3 = QSqrt3.ofQ (x + 1) • (M ^ 2) - QSqrt3.ofQ (x + 1) • M + Mat3.id :=
+    wedge120M_cayley_hamilton hg
+  induction n using Nat.strongRecOn with
+  | ind k ih =>
+    match k with
+    | 0 =>
+      rw [evalQ_chebPoly_zero]
+      simp only [HPow.hPow, Mat3.pow, Mat3.id, Mat3.tr, QSqrt3.add_def, QSqrt3.add,
+        OfNat.ofNat, QSqrt3.ofQ]
+      congr 1 <;> grind
+    | 1 =>
+      have h1 : M ^ 1 = M := mat3QS3_id_mul M
+      rw [h1, wedge120M_tr hg, evalQ_chebPoly_one]
+    | 2 =>
+      rw [wedge120M_sq_tr hg, evalQ_chebPoly_two]
+    | m + 3 =>
+      have hpow : M ^ (m + 3) = M ^ m * M ^ 3 := mat3QS3_pow_add M m 3
+      have hstep : M ^ (m + 3) =
+          QSqrt3.ofQ (x + 1) • (M ^ (m + 2)) - QSqrt3.ofQ (x + 1) • (M ^ (m + 1)) + M ^ m := by
+        rw [hpow, hM3, mat3QS3_left_distrib, mat3QS3_mul_sub, mat3QS3_mul_smul,
+          mat3QS3_mul_smul, mat3QS3_mul_id, ← mat3QS3_pow_add M m 2]
+        rfl
+      rw [hstep, mat3QS3_tr_add, mat3QS3_tr_sub, mat3QS3_tr_smul, mat3QS3_tr_smul]
+      rw [ih (m + 2) (by omega), ih (m + 1) (by omega), ih m (by omega)]
+      rw [evalQ_chebPoly_succ_succ (m + 1) x, evalQ_chebPoly_succ_succ m x]
+      rw [← QSqrt3.ofQ_mul, ← QSqrt3.ofQ_mul, ← QSqrt3.ofQ_sub, ← QSqrt3.ofQ_add]
+      congr 1
+      grind
+
+/-- **Corollary 2(c) (Non-Vacuous `120°` Wedge in `GL(3, ℚ(√3))`):**
+For the genuine `120°` wedge with unit normals `(1, 0)` and `(1/2, √3/2)` over `ℚ(√3)`,
+NO rational mass parameter `γ > 0` yields a finite-order two-wall return map. -/
+theorem wedge_120_no_rational_finite_order {g : Q} (hg : 0 < g) :
+    ∀ k, 1 ≤ k → wedge120M g ^ k ≠ Mat3.id := by
+  intro k hk hpow
+  have htr : (wedge120M g ^ k).tr = QSqrt3.ofQ 3 := by
+    rw [hpow]
+    simp only [Mat3.id, Mat3.tr, QSqrt3.add_def, QSqrt3.add, OfNat.ofNat, QSqrt3.ofQ]
+    congr 1 <;> grind
+  rw [wedge120M_tr_pow hg k] at htr
+  have htr_q : 1 + evalQ (chebPoly k) (twoWallParam (1 / 2) g) = 3 := QSqrt3.ofQ_inj.mp htr
+  have hev : evalQ (chebPoly k) (twoWallParam (1 / 2) g) = 2 := by grind
+  have h := (chebyshev_collapse_param (ca := 1 / 2) (by decide) (by decide) hg).mp ⟨k, hk, hev⟩
+  rcases h with h1 | h2 | h3
+  · rw [h1] at hg; exact absurd hg (by decide)
+  · have h0 : g = 0 := by grind
+    rw [h0] at hg; exact absurd hg (by decide)
+  · have hneg : g = -(2 / 3) := by grind
+    rw [hneg] at hg; exact absurd hg (by decide)
+
 end Billiards.NoSlip
