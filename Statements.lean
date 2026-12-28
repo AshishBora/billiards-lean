@@ -284,3 +284,99 @@ to verify zero `sorry`s and standard Lean 4 axioms only (`[propext, Classical.ch
 
 #check @Billiards.NoSlip.triGroup24_closed_and_profile
 #print axioms Billiards.NoSlip.triGroup24_closed_and_profile
+
+-- ============================================================================
+-- Part IV: Generalized Convex Stadia (Exact Algebraic Stability & Donnay Collapse)
+-- ============================================================================
+
+-- Theorem 1: Universal Symmetric 2×2 Wavefront Monodromy Trace Factorization
+#check @Billiards.Stadia.Mat2Q.reflMat_det
+#print axioms Billiards.Stadia.Mat2Q.reflMat_det
+
+#check @Billiards.Stadia.Mat2Q.flightMat_det
+#print axioms Billiards.Stadia.Mat2Q.flightMat_det
+
+#check @Billiards.Stadia.Mat2Q.mul_det
+#print axioms Billiards.Stadia.Mat2Q.mul_det
+
+#check @Billiards.Stadia.Mat2Q.reflMat_zero_comm_flight
+#print axioms Billiards.Stadia.Mat2Q.reflMat_zero_comm_flight
+
+#check @Billiards.Stadia.Mat2Q.half_period_trace_general
+#print axioms Billiards.Stadia.Mat2Q.half_period_trace_general
+
+#check @Billiards.Stadia.Mat2Q.half_period_trace_factor_eq_c
+#print axioms Billiards.Stadia.Mat2Q.half_period_trace_factor_eq_c
+
+#check @Billiards.Stadia.Mat2Q.half_period_trace_factor_eq_L
+#print axioms Billiards.Stadia.Mat2Q.half_period_trace_factor_eq_L
+
+#check @Billiards.Stadia.Mat2Q.full_period_trace_sq
+#print axioms Billiards.Stadia.Mat2Q.full_period_trace_sq
+
+#check @Billiards.Stadia.Mat2Q.elliptic_iff_box_hyperbola
+#print axioms Billiards.Stadia.Mat2Q.elliptic_iff_box_hyperbola
+
+-- Theorem 2: Complete Exact Rational Classification & Strict Nesting of Apex-to-Apex Orbits A_k
+#check @Billiards.Stadia.apex_elliptic_iff
+#print axioms Billiards.Stadia.apex_elliptic_iff
+
+#check @Billiards.Stadia.apex_strict_nesting
+#print axioms Billiards.Stadia.apex_strict_nesting
+
+#check @Billiards.Stadia.apex_strict_nesting_witness
+#print axioms Billiards.Stadia.apex_strict_nesting_witness
+
+#check @Billiards.Stadia.apex_higher_period_necessary
+#print axioms Billiards.Stadia.apex_higher_period_necessary
+
+#check @Billiards.Stadia.apex_k0_oblate_iff
+#print axioms Billiards.Stadia.apex_k0_oblate_iff
+
+#check @Billiards.Stadia.apex_k0_Cp_iff
+#print axioms Billiards.Stadia.apex_k0_Cp_iff
+
+#check @Billiards.Stadia.apex_k0_Cp_circular
+#print axioms Billiards.Stadia.apex_k0_Cp_circular
+
+-- Theorem 3: Global Non-Degenerate Birkhoff KAM Twist τ₁ > 0 for Horizontal 2-Bounce Orbits
+#check @Billiards.Stadia.birkhoffTwist_curvature_equiv
+#print axioms Billiards.Stadia.birkhoffTwist_curvature_equiv
+
+#check @Billiards.Stadia.birkhoff_twist_pos_oblate
+#print axioms Billiards.Stadia.birkhoff_twist_pos_oblate
+
+#check @Billiards.Stadia.birkhoff_twist_pos_Cp
+#print axioms Billiards.Stadia.birkhoff_twist_pos_Cp
+
+-- Theorem 4: Period-4 Cap-Only Rectangles (Universal Hyperbolicity vs. Elliptic Pockets & 1:2 Line)
+#check @Billiards.Stadia.rect_hyperbolic_ellipse
+#print axioms Billiards.Stadia.rect_hyperbolic_ellipse
+
+#check @Billiards.Stadia.rect_hyperbolic_superelliptical
+#print axioms Billiards.Stadia.rect_hyperbolic_superelliptical
+
+#check @Billiards.Stadia.rect_parabolic_line_p32
+#print axioms Billiards.Stadia.rect_parabolic_line_p32
+
+#check @Billiards.Stadia.rect_elliptic_lower_pocket
+#print axioms Billiards.Stadia.rect_elliptic_lower_pocket
+
+#check @Billiards.Stadia.rect_elliptic_upper_pocket
+#print axioms Billiards.Stadia.rect_elliptic_upper_pocket
+
+-- Theorem 5: Generalized Donnay Threshold a_crit(p) = 2/√p & Universal C² Smoothing Collapse
+#check @Billiards.Stadia.donnay_threshold_Qp
+#print axioms Billiards.Stadia.donnay_threshold_Qp
+
+#check @Billiards.Stadia.donnay_threshold_ellipse
+#print axioms Billiards.Stadia.donnay_threshold_ellipse
+
+#check @Billiards.Stadia.donnay_threshold_Q4
+#print axioms Billiards.Stadia.donnay_threshold_Q4
+
+#check @Billiards.Stadia.phiCpDenom_pos
+#print axioms Billiards.Stadia.phiCpDenom_pos
+
+#check @Billiards.Stadia.donnay_collapse_Cp_endpoints
+#print axioms Billiards.Stadia.donnay_collapse_Cp_endpoints

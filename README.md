@@ -1,6 +1,6 @@
 # `billiards-lean`
 
-Zero-dependency Lean 4 (`v4.23.0`) formalization of three mathematical billiards theories:
+Zero-dependency Lean 4 (`v4.23.0`) formalization of four mathematical billiards theories:
 
 - **Part I — Toric Combinatorial Refraction Billiards** (`Billiards/ToricRefraction/`): complete
   resolution and disproofs of open conjectures on ensnaring and revolutionary toric refraction graphs
@@ -17,6 +17,13 @@ Zero-dependency Lean 4 (`v4.23.0`) formalization of three mathematical billiards
   Chebyshev polynomials, the universal $\gamma$-independent strip conservation law and rational
   periodicity dichotomy, the universal $(-1)^m$ spatial return slope, and exact finite polygon
   velocity groups $G_{\mathrm{rect}}(1) \cong S_4$, $G_3(1/2) \cong V_4$, and $G_3(2) \cong S_4$.
+- **Part IV — Generalized Convex Stadia** (`Billiards/Stadia/`): exact $2 \times 2$ wavefront
+  monodromy factorization, complete rational classification and strict nesting of the infinite
+  apex-to-apex orbit family $\mathcal{A}_k$, global strict positivity of the Birkhoff KAM twist
+  $\tau_1 > 0$ across all oblate elliptical and $C^2$ algebraic stadia, exact Period-4 Rectangle
+  hyperbolicity vs. sub-elliptical elliptic pockets and $1{:}2$ parabolic line, and the generalized
+  Donnay threshold $a_{\mathrm{crit}}(p) = 2/\sqrt{p}$ with universal collapse ($a_{\mathrm{crit}} = 0$)
+  under $C^2$ smoothing.
 
 ---
 
@@ -131,6 +138,40 @@ Zero-dependency Lean 4 (`v4.23.0`) formalization of three mathematical billiards
       (`eq_triangle_rational_finite_iff`: $\gamma \in \{1/2, 2\}$), exact 4-element group
       $G_3(1/2) \cong V_4$ with $R_{240} R_{120} R_0 = I_3$ (`triGroup4_closed_and_word`), and exact
       24-element group $G_3(2) \cong S_4$ (`triGroup24_closed_and_profile`, order profile `(1, 9, 8, 6)`).
+
+---
+
+### Part IV: Generalized Convex Stadia (`Billiards/Stadia/`)
+
+17. **`Billiards/Stadia/Monodromy.lean`** — **Theorem 1 (Universal Symmetric $2 \times 2$ Wavefront Monodromy Factorization):**
+    - Exact $2 \times 2$ rational matrix algebra `Mat2Q`, `reflMat`, `flightMat`, unit determinants
+      (`reflMat_det`, `flightMat_det`, `mul_det`), flat-wall unfolding (`reflMat_zero_comm_flight`).
+    - General half-period trace (`half_period_trace_general`), exact bilinear factorizations
+      (`half_period_trace_factor_eq_c`, `half_period_trace_factor_eq_L`), full-period trace
+      (`full_period_trace_sq`), and exact ellipticity equivalence (`elliptic_iff_box_hyperbola`).
+18. **`Billiards/Stadia/ApexFamily.lean`** — **Theorem 2 (Infinite Apex-to-Apex Orbit Family $\mathcal{A}_k$):**
+    - Exact rational half-trace `apexHalfTrace`, linear ellipticity criterion (`apex_elliptic_iff`),
+      strict nesting $\mathcal{E}_{k+1} \subsetneq \mathcal{E}_k$ (`apex_strict_nesting`,
+      `apex_strict_nesting_witness` via $E(3/5, 1/2)$), higher-period discriminant bound
+      $2 k \kappa_0 < 1$ (`apex_higher_period_necessary`), and exact $k = 0$ windows for oblate
+      elliptical and $C^2$ algebraic stadia (`apex_k0_oblate_iff`, `apex_k0_Cp_iff`,
+      `apex_k0_Cp_circular`).
+19. **`Billiards/Stadia/BirkhoffTwist.lean`** — **Theorem 3 (Global Non-Degenerate Birkhoff KAM Twist $\tau_1 > 0$):**
+    - Exact curvature-derivative equivalence (`birkhoffTwist_curvature_equiv`) and global strict
+      positivity across the entire linear-ellipticity region of oblate elliptical stadia
+      (`birkhoff_twist_pos_oblate`, with exact piecewise-sharp lower bounds using `Q.sq_ne_three`)
+      and $C^2$ algebraic stadia $C_p(a, h)$ (`birkhoff_twist_pos_Cp`).
+20. **`Billiards/Stadia/Rectangle.lean`** — **Theorem 4 (Period-4 Cap-Only Rectangles in $S_p(a, h)$):**
+    - Universal hyperbolicity for elliptical ($p = 2$, `rect_hyperbolic_ellipse`) and superelliptical
+      ($p > 2$, `rect_hyperbolic_superelliptical`) stadia, degenerate $1{:}2$ parabolic line at
+      $p = 3/2, a = 1$ (`rect_parabolic_line_p32`), and exact sub-elliptical elliptic pockets
+      (`rect_elliptic_lower_pocket` for $1 < p < 3/2$ and `rect_elliptic_upper_pocket` for $3/2 < p < 2$).
+21. **`Billiards/Stadia/DonnayCollapse.lean`** — **Theorem 5 (Generalized Donnay Threshold & Universal $C^2$ Collapse):**
+    - Exact generalized Donnay law $\Phi_{Q_p}(0) < 2 \iff 4 < p a^2$ (`donnay_threshold_Qp`,
+      recovering `donnay_threshold_ellipse` at $p = 2$ and `donnay_threshold_Q4` at $p = 4$).
+    - Strict denominator positivity on $[0, 1]$ (`phiCpDenom_pos`) and universal $C^2$ collapse
+      endpoints $\Phi_{C_p}(0) = 0, \Phi_{C_p}(1) = 4$ for all $p \ge 3, a > 0$
+      (`donnay_collapse_Cp_endpoints`).
 
 ---
 
