@@ -1,6 +1,6 @@
 # `billiards-lean`
 
-Zero-dependency Lean 4 (`v4.23.0`) formalization of five mathematical billiards theories:
+Zero-dependency Lean 4 (`v4.23.0`) formalization of six mathematical billiards theories:
 
 - **Part I — Toric Combinatorial Refraction Billiards** (`Billiards/ToricRefraction/`): complete
   resolution and disproofs of open conjectures on ensnaring and revolutionary toric refraction graphs
@@ -32,6 +32,15 @@ Zero-dependency Lean 4 (`v4.23.0`) formalization of five mathematical billiards 
   blow-up of the first Birkhoff twist $\tau_1$ on $Q_{\alpha,1,0}(a)$, and zero-sqrt certification
   of macroscopic Wojtkowski defocusing cones across all 4 polar caps ($K_4$ transition graph)
   of $E_2(1)$ with uniform per-bounce expansion $\ge 57/50$ ($\ge 96/25$ on opposite caps).
+- **Part VI — Certified Uniformly Hyperbolic Topological Horseshoe on $E_2(1)$**
+  (`Billiards/Horseshoe/`): zero-sqrt exact rational (`IQ`) and fixed-scale integer (`IInt`)
+  interval arithmetic, exact 12-arc dyadic partition with global separation $\ge 1/16$,
+  kernel-verified variational interior-maximum certification across all 25 canonical triples
+  (100 boxes), exact 52-state primitive SFT ($A^9 > 0$) with $D_4$-lumped quotient
+  $\lambda^4 - 2\lambda^3 + \lambda^2 - \lambda - 1 = 0$, pure-`Nat` Collatz–Wielandt
+  entropy bound $h_{\mathrm{top}} \ge \ln(1897/1000) > 0.6402$ and exponential periodic-orbit
+  growth, exact algebraic Wojtkowski quadratic-form expansion, and 832-box certification of
+  all 13 canonical edges proving uniform Lyapunov exponent $\lambda(x) \ge \ln(5/4) > 0.2231$.
 
 ---
 
@@ -219,6 +228,37 @@ Zero-dependency Lean 4 (`v4.23.0`) formalization of five mathematical billiards 
       (`E2_cap_chord_lower_bounds`), and full $K_4$ cap-transition certification with uniform
       per-bounce expansion $\ge 96/25 = 3.84$ on opposite caps and $\ge 57/50 = 1.14$ across the
       entire complete $K_4$ graph (`E2_K4_cone_certified`).
+
+---
+
+### Part VI: Certified Uniformly Hyperbolic Topological Horseshoe on $E_2(1)$ (`Billiards/Horseshoe/`)
+
+26. **`Billiards/Horseshoe/IntervalQ.lean`** — **Zero-Sqrt Exact Rational & Scaled-Integer Interval Arithmetic:**
+    - Exact rational intervals `IQ` (`add_mem`, `sub_mem`, `mul_mem`, `sq_mem`, `divPos_mem`),
+      zero-sqrt bracket lemmas (`sqrt_bracket_sound`, `inv_sqrt_bracket_sound`), and
+      variational boundary-sign soundness (`unit_dot_sum_pos_of_brackets`,
+      `unit_dot_sum_neg_of_brackets`).
+    - Fast fixed-scale integer intervals `IInt` (`memS`, `fdiv`/`cdiv`, binary-search
+      `isqrtBracket`, `sqrtS_mem`, `subdivideS_mem`) proved sound against `Q` for
+      zero-`native_decide` kernel verification.
+27. **`Billiards/Horseshoe/SymbolicShift.lean`** — **Exact 52-State SFT, $D_4$ Quotient, Collatz–Wielandt & Primitivity:**
+    - Exact $4 \times 4$ $D_4$-lumped matrix `M4` with Cayley–Hamilton identity and rational root
+      isolation $1897/1000 < \lambda_{\mathrm{PF}} < 1898/1000$ (`M4_charpoly`), exact row-lumping
+      (`A52_lumps_to_M4`), and pure-`Nat` Collatz–Wielandt exponential lower bound
+      (`collatz_wielandt_lower_bound`).
+    - Fast $D_4$ block-circulant matrix powers proving primitivity $A^9 > 0$, exact traces
+      $\operatorname{tr}(A^2)=4, A^3=24, A^4=12, A^5=40, A^6=76, A^7=112, A^8=204, A^9=384$,
+      and universal exponential periodic-orbit growth for all $n \ge 9$
+      (`SFT_primitivity_and_traces`).
+28. **`Billiards/Horseshoe/E2Horseshoe.lean`** — **Certified Uniformly Hyperbolic Horseshoe on $E_2(1)$:**
+    - 12-arc dyadic partition with polar-cap lower bound (`E2_cap_y_lower_bound`) and global
+      pairwise separation $\ge 1/16$ (`arcs_pairwise_disjoint`).
+    - Kernel-verified variational boundary-sign certification of all 25 canonical triples
+      (100 boxes at $m = 2$, `variational_25_triples_certified`).
+    - Exact algebraic Wojtkowski quadratic-form expansion lemma reusing `Mat2Q`
+      (`wojtkowski_quad_expansion_lemma`) and kernel-verified certification of all 13 canonical
+      edge types at $m = 8$ (832 boxes total, `E2_13_edges_wojtkowski_certified`) proving
+      $Q_{n+1}/Q_n \ge 25/16 = (5/4)^2$ ($\lambda(x) \ge \ln(5/4) > 0.22314$).
 
 ---
 

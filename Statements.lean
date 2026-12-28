@@ -454,3 +454,67 @@ to verify zero `sorry`s and standard Lean 4 axioms only (`[propext, Classical.ch
 
 #check @Billiards.SmoothOvals.E2_K4_cone_certified
 #print axioms Billiards.SmoothOvals.E2_K4_cone_certified
+
+-- ============================================================================
+-- Part VI: Certified Uniformly Hyperbolic Topological Horseshoe on E₂(1)
+-- ============================================================================
+
+-- Module 1: Zero-Sqrt Exact Rational & Scaled-Integer Interval Arithmetic
+#check @Billiards.Horseshoe.IQ.add_mem
+#print axioms Billiards.Horseshoe.IQ.add_mem
+
+#check @Billiards.Horseshoe.IQ.sub_mem
+#print axioms Billiards.Horseshoe.IQ.sub_mem
+
+#check @Billiards.Horseshoe.IQ.mul_mem
+#print axioms Billiards.Horseshoe.IQ.mul_mem
+
+#check @Billiards.Horseshoe.IQ.sq_mem
+#print axioms Billiards.Horseshoe.IQ.sq_mem
+
+#check @Billiards.Horseshoe.IQ.divPos_mem
+#print axioms Billiards.Horseshoe.IQ.divPos_mem
+
+#check @Billiards.Horseshoe.sqrt_bracket_sound
+#print axioms Billiards.Horseshoe.sqrt_bracket_sound
+
+#check @Billiards.Horseshoe.inv_sqrt_bracket_sound
+#print axioms Billiards.Horseshoe.inv_sqrt_bracket_sound
+
+#check @Billiards.Horseshoe.unit_dot_sum_pos_of_brackets
+#print axioms Billiards.Horseshoe.unit_dot_sum_pos_of_brackets
+
+#check @Billiards.Horseshoe.unit_dot_sum_neg_of_brackets
+#print axioms Billiards.Horseshoe.unit_dot_sum_neg_of_brackets
+
+#check @Billiards.Horseshoe.IInt.sqrtS_mem
+#print axioms Billiards.Horseshoe.IInt.sqrtS_mem
+
+-- Module 2: Exact 52-State SFT, D₄ Quotient, Collatz–Wielandt & Primitivity
+#check @Billiards.Horseshoe.M4_charpoly
+#print axioms Billiards.Horseshoe.M4_charpoly
+
+#check @Billiards.Horseshoe.A52_lumps_to_M4
+#print axioms Billiards.Horseshoe.A52_lumps_to_M4
+
+#check @Billiards.Horseshoe.collatz_wielandt_lower_bound
+#print axioms Billiards.Horseshoe.collatz_wielandt_lower_bound
+
+#check @Billiards.Horseshoe.SFT_primitivity_and_traces
+#print axioms Billiards.Horseshoe.SFT_primitivity_and_traces
+
+-- Module 3: Certified Uniformly Hyperbolic Horseshoe on E₂(1)
+#check @Billiards.Horseshoe.E2_cap_y_lower_bound
+#print axioms Billiards.Horseshoe.E2_cap_y_lower_bound
+
+#check @Billiards.Horseshoe.arcs_pairwise_disjoint
+#print axioms Billiards.Horseshoe.arcs_pairwise_disjoint
+
+#check @Billiards.Horseshoe.variational_25_triples_certified
+#print axioms Billiards.Horseshoe.variational_25_triples_certified
+
+#check @Billiards.Horseshoe.wojtkowski_quad_expansion_lemma
+#print axioms Billiards.Horseshoe.wojtkowski_quad_expansion_lemma
+
+#check @Billiards.Horseshoe.E2_13_edges_wojtkowski_certified
+#print axioms Billiards.Horseshoe.E2_13_edges_wojtkowski_certified

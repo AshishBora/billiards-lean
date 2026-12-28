@@ -10,3 +10,4 @@ import Billiards.GridBilliards.ZhuConjectures
 import Billiards.NoSlip
 import Billiards.Stadia
 import Billiards.SmoothOvals
+import Billiards.Horseshoe
