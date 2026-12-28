@@ -380,3 +380,77 @@ to verify zero `sorry`s and standard Lean 4 axioms only (`[propext, Classical.ch
 
 #check @Billiards.Stadia.donnay_collapse_Cp_endpoints
 #print axioms Billiards.Stadia.donnay_collapse_Cp_endpoints
+
+-- ============================================================================
+-- Part V: Strictly Convex C^ω Quartic Ovals & Certified Wojtkowski Cones
+-- ============================================================================
+
+-- Theorem 1: Exact Global Strict Convexity of Q_{α,β,0}(a) and E_γ(a)
+#check @Billiards.SmoothOvals.K_E_eq_general
+#print axioms Billiards.SmoothOvals.K_E_eq_general
+
+#check @Billiards.SmoothOvals.quartic_stadium_strict_convex
+#print axioms Billiards.SmoothOvals.quartic_stadium_strict_convex
+
+#check @Billiards.SmoothOvals.quartic_stadium_grad_pos
+#print axioms Billiards.SmoothOvals.quartic_stadium_grad_pos
+
+#check @Billiards.SmoothOvals.cross_quartic_strict_convex_pos
+#print axioms Billiards.SmoothOvals.cross_quartic_strict_convex_pos
+
+#check @Billiards.SmoothOvals.cross_quartic_strict_convex_neg
+#print axioms Billiards.SmoothOvals.cross_quartic_strict_convex_neg
+
+#check @Billiards.SmoothOvals.cross_quartic_strict_convex_iff
+#print axioms Billiards.SmoothOvals.cross_quartic_strict_convex_iff
+
+-- Theorems 2 & 3: Simultaneous Axis Hyperbolicity, Diagonal Coexistence, Period-4 Diamond & Square
+#check @Billiards.SmoothOvals.axis_product_invariant
+#print axioms Billiards.SmoothOvals.axis_product_invariant
+
+#check @Billiards.SmoothOvals.ellipse_axes_never_both_hyperbolic
+#print axioms Billiards.SmoothOvals.ellipse_axes_never_both_hyperbolic
+
+#check @Billiards.SmoothOvals.cross_quartic_simultaneous_axis_hyperbolic
+#print axioms Billiards.SmoothOvals.cross_quartic_simultaneous_axis_hyperbolic
+
+#check @Billiards.SmoothOvals.diagonal_orbit_coexistence
+#print axioms Billiards.SmoothOvals.diagonal_orbit_coexistence
+
+#check @Billiards.SmoothOvals.diamond_monodromy_factor
+#print axioms Billiards.SmoothOvals.diamond_monodromy_factor
+
+#check @Billiards.SmoothOvals.diamond_ellipse_parabolic
+#print axioms Billiards.SmoothOvals.diamond_ellipse_parabolic
+
+#check @Billiards.SmoothOvals.diamond_universally_defocusing_E
+#print axioms Billiards.SmoothOvals.diamond_universally_defocusing_E
+
+#check @Billiards.SmoothOvals.square_orbit_quarter_trace
+#print axioms Billiards.SmoothOvals.square_orbit_quarter_trace
+
+-- Theorem 4 (Q2-A): First Birkhoff Twist & α⁻¹ Blow-Up on Smoothed-Stadium Quartics
+#check @Billiards.SmoothOvals.tau1_ellipse_check
+#print axioms Billiards.SmoothOvals.tau1_ellipse_check
+
+#check @Billiards.SmoothOvals.tau1_smoothed_stadium_formula
+#print axioms Billiards.SmoothOvals.tau1_smoothed_stadium_formula
+
+#check @Billiards.SmoothOvals.tau1_smoothed_stadium_neg
+#print axioms Billiards.SmoothOvals.tau1_smoothed_stadium_neg
+
+-- Theorem 5 (Q2-B): Certified Macroscopic Wojtkowski Defocusing Cones on E₂(1)
+#check @Billiards.SmoothOvals.wojtStepMat_apply
+#print axioms Billiards.SmoothOvals.wojtStepMat_apply
+
+#check @Billiards.SmoothOvals.wojtkowski_cone_invariance
+#print axioms Billiards.SmoothOvals.wojtkowski_cone_invariance
+
+#check @Billiards.SmoothOvals.E2_cap_curvature_lower_bound
+#print axioms Billiards.SmoothOvals.E2_cap_curvature_lower_bound
+
+#check @Billiards.SmoothOvals.E2_cap_chord_lower_bounds
+#print axioms Billiards.SmoothOvals.E2_cap_chord_lower_bounds
+
+#check @Billiards.SmoothOvals.E2_K4_cone_certified
+#print axioms Billiards.SmoothOvals.E2_K4_cone_certified

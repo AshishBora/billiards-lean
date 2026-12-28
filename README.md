@@ -1,6 +1,6 @@
 # `billiards-lean`
 
-Zero-dependency Lean 4 (`v4.23.0`) formalization of four mathematical billiards theories:
+Zero-dependency Lean 4 (`v4.23.0`) formalization of five mathematical billiards theories:
 
 - **Part I — Toric Combinatorial Refraction Billiards** (`Billiards/ToricRefraction/`): complete
   resolution and disproofs of open conjectures on ensnaring and revolutionary toric refraction graphs
@@ -24,6 +24,14 @@ Zero-dependency Lean 4 (`v4.23.0`) formalization of four mathematical billiards 
   hyperbolicity vs. sub-elliptical elliptic pockets and $1{:}2$ parabolic line, and the generalized
   Donnay threshold $a_{\mathrm{crit}}(p) = 2/\sqrt{p}$ with universal collapse ($a_{\mathrm{crit}} = 0$)
   under $C^2$ smoothing.
+- **Part V — Strictly Convex $C^\omega$ Quartic Ovals & Certified Wojtkowski Cones**
+  (`Billiards/SmoothOvals/`): exact global strict convexity of smoothed-stadium quartics
+  $Q_{\alpha,\beta,0}(a)$ and the sharp cross-quartic convexity interval $\gamma \in (-1, 3)$
+  for $E_\gamma(a)$, simultaneous axis hyperbolicity and diagonal coexistence, exact rational
+  period-4 diamond and square monodromy factorizations, universal negativity and $\alpha^{-1}$
+  blow-up of the first Birkhoff twist $\tau_1$ on $Q_{\alpha,1,0}(a)$, and zero-sqrt certification
+  of macroscopic Wojtkowski defocusing cones across all 4 polar caps ($K_4$ transition graph)
+  of $E_2(1)$ with uniform per-bounce expansion $\ge 57/50$ ($\ge 96/25$ on opposite caps).
 
 ---
 
@@ -172,6 +180,45 @@ Zero-dependency Lean 4 (`v4.23.0`) formalization of four mathematical billiards 
     - Strict denominator positivity on $[0, 1]$ (`phiCpDenom_pos`) and universal $C^2$ collapse
       endpoints $\Phi_{C_p}(0) = 0, \Phi_{C_p}(1) = 4$ for all $p \ge 3, a > 0$
       (`donnay_collapse_Cp_endpoints`).
+
+---
+
+### Part V: Strictly Convex $C^\omega$ Quartic Ovals & Certified Wojtkowski Cones (`Billiards/SmoothOvals/`)
+
+22. **`Billiards/SmoothOvals/Convexity.lean`** — **Theorem 1 (Exact Global Strict Convexity):**
+    - Global strict convexity lower bound `α * β ≤ K_Q α β u v` and non-vanishing gradient on
+      $Q_{\alpha,\beta,0}(a)$ for all $\alpha, \beta \in (0, 1]$ (`quartic_stadium_strict_convex`,
+      `quartic_stadium_grad_pos`).
+    - Exact curvature factorization `K_E γ u v = (1 + γ u)(1 + γ v)(1 - 3 γ u v)` (`K_E_eq_general`)
+      and complete sharp zero-sqrt characterization `(-1 < γ ∧ γ < 3) ↔ ∀ u v ∈ [0, 1], 0 < K_E γ u v`
+      (`cross_quartic_strict_convex_iff`, `cross_quartic_strict_convex_pos`,
+      `cross_quartic_strict_convex_neg`).
+23. **`Billiards/SmoothOvals/PeriodicOrbits.lean`** — **Theorems 2 & 3 (Simultaneous Axis Hyperbolicity, Diagonal Coexistence, Period-4 Diamond & Square):**
+    - Aspect-invariant product `axis_product_invariant`, ellipse impossibility
+      (`ellipse_axes_never_both_hyperbolic`), simultaneous axis hyperbolicity on $E_\gamma(a)$
+      (`cross_quartic_simultaneous_axis_hyperbolic`), and exact diagonal 2-bounce ellipticity vs.
+      hyperbolicity coexistence (`diagonal_orbit_coexistence`).
+    - Period-4 diamond monodromy factorization via `Mat2Q.half_period_trace_factor_eq_L`
+      (`diamond_monodromy_factor`), Poncelet parabolicity on ellipses (`diamond_ellipse_parabolic`),
+      universal Wojtkowski defocusing & strict hyperbolicity on $E_\gamma(a)$
+      (`diamond_universally_defocusing_E`), and exact period-4 square quarter-period trace
+      (`square_orbit_quarter_trace`).
+24. **`Billiards/SmoothOvals/BirkhoffTwist.lean`** — **Theorem 4 (Q2-A: First Birkhoff Twist & $\alpha^{-1}$ Blow-Up):**
+    - Exact symmetric period-2 first Birkhoff twist `tau1`, ellipse verification
+      (`tau1_ellipse_check`), exact smoothed-stadium closed form (`tau1_smoothed_stadium_formula`),
+      universal strict negativity `tau1_Q a α < 0`, exact $\alpha^{-1}$ blow-up upper bound
+      `tau1_Q a α ≤ -1 / (2 a^2 α)`, and exact leading-asymptotic residual across all
+      $\alpha \in (0, 1], a^2 > \alpha$ (`tau1_smoothed_stadium_neg`), plus kernel-checked
+      Moser-stable diagonal witnesses on $E_{7600/6561}(1)$ and $E_{1584/625}(1)$.
+25. **`Billiards/SmoothOvals/WojtkowskiCones.lean`** — **Theorem 5 (Q2-B: Certified Macroscopic Wojtkowski Defocusing Cones on $E_2(1)$):**
+    - Exact rational wavefront cone invariance & uniform expansion lemma
+      (`wojtStepMat_apply`, `wojtkowski_cone_invariance`) using `Mat2Q` from `Monodromy.lean`.
+    - Zero-sqrt polar-cap curvature lower bound $\kappa^2 > (14848/8019)^2 > (9/5)^2$
+      (`E2_cap_curvature_lower_bound`), opposite- and adjacent-cap chord lower bounds
+      $L_{\mathrm{opp}}^2 \ge (19/10)^2$, $L_{\mathrm{adj}}^2 > (23/20)^2$
+      (`E2_cap_chord_lower_bounds`), and full $K_4$ cap-transition certification with uniform
+      per-bounce expansion $\ge 96/25 = 3.84$ on opposite caps and $\ge 57/50 = 1.14$ across the
+      entire complete $K_4$ graph (`E2_K4_cone_certified`).
 
 ---
 
