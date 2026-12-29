@@ -22,8 +22,8 @@ Zero-dependency Lean 4 (`v4.23.0`) formalization of seven mathematical billiards
   apex-to-apex orbit family $\mathcal{A}_k$, global strict positivity of the Birkhoff KAM twist
   $\tau_1 > 0$ across all oblate elliptical and $C^2$ algebraic stadia, exact Period-4 Rectangle
   hyperbolicity vs. sub-elliptical elliptic pockets and $1{:}2$ parabolic line, and the generalized
-  Donnay threshold $a_{\mathrm{crit}}(p) = 2/\sqrt{p}$ with universal collapse ($a_{\mathrm{crit}} = 0$)
-  under $C^2$ smoothing.
+  Donnay threshold $a_{\mathrm{crit}}(p) = 2/\sqrt{p}$ ($p \ge 5/3$) with exact ray-admissibility
+  identities and the $p = 3$ cubic-vs-quartic dichotomy under $C^2$ smoothing.
 - **Part V — Strictly Convex $C^\omega$ Quartic Ovals & Certified Wojtkowski Cones**
   (`Billiards/SmoothOvals/`): exact global strict convexity of smoothed-stadium quartics
   $Q_{\alpha,\beta,0}(a)$ and the sharp cross-quartic convexity interval $\gamma \in (-1, 3)$
@@ -192,12 +192,19 @@ Zero-dependency Lean 4 (`v4.23.0`) formalization of seven mathematical billiards
       ($p > 2$, `rect_hyperbolic_superelliptical`) stadia, degenerate $1{:}2$ parabolic line at
       $p = 3/2, a = 1$ (`rect_parabolic_line_p32`), and exact sub-elliptical elliptic pockets
       (`rect_elliptic_lower_pocket` for $1 < p < 3/2$ and `rect_elliptic_upper_pocket` for $3/2 < p < 2$).
-21. **`Billiards/Stadia/DonnayCollapse.lean`** — **Theorem 5 (Generalized Donnay Threshold & Universal $C^2$ Collapse):**
-    - Exact generalized Donnay law $\Phi_{Q_p}(0) < 2 \iff 4 < p a^2$ (`donnay_threshold_Qp`,
-      recovering `donnay_threshold_ellipse` at $p = 2$ and `donnay_threshold_Q4` at $p = 4$).
-    - Strict denominator positivity on $[0, 1]$ (`phiCpDenom_pos`) and universal $C^2$ collapse
-      endpoints $\Phi_{C_p}(0) = 0, \Phi_{C_p}(1) = 4$ for all $p \ge 3, a > 0$
-      (`donnay_collapse_Cp_endpoints`).
+21. **`Billiards/Stadia/DonnayCollapse.lean`** — **Theorem 5 (Ray-Admissible Donnay Threshold & $p = 3$ $C^2$ Dichotomy):**
+    - Exact join-endpoint law $\Phi_{Q_p}(0) < 2 \iff 4 < p a^2$ (`donnay_threshold_Qp`,
+      recovering `donnay_threshold_ellipse` at $p = 2$ and `donnay_threshold_Q4` at $p = 4$),
+      monotonicity numerator positivity for $p \ge 5/3$ (`qpDerivNum_pos`), and exact
+      ray-admissibility identity $a u m = y + \frac{2(p-2)}{p}\frac{u^2}{y^{p-1}}$
+      (`donnay_Qp_admissibility_identity`).
+    - Strict denominator positivity on $[0, 1]$ (`phiCpDenom_pos`), endpoints
+      $\Phi_{C_p}(0) = 0, \Phi_{C_p}(1) = 4$ (`donnay_collapse_Cp_endpoints`), exact
+      ray-admissibility identity $a u m = (p-1) y$ (`donnay_Cp_admissibility_identity`),
+      equivalency $a u m < 1 + y \iff (p-2) y < 1$ (`donnay_Cp_admissible_iff`), automatic
+      admissibility for $C_3$ (`donnay_C3_always_admissible`), and exact $C_4$ threshold
+      $y < 1/2$ plus circular inadmissibility $C_4(1, h)$ (`donnay_C4_admissible_iff`,
+      `donnay_C4_a1_inadmissible`).
 
 ---
 

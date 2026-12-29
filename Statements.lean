@@ -365,7 +365,7 @@ to verify zero `sorry`s and standard Lean 4 axioms only (`[propext, Classical.ch
 #check @Billiards.Stadia.rect_elliptic_upper_pocket
 #print axioms Billiards.Stadia.rect_elliptic_upper_pocket
 
--- Theorem 5: Generalized Donnay Threshold a_crit(p) = 2/√p & Universal C² Smoothing Collapse
+-- Theorem 5: Generalized Donnay Threshold & Ray-Admissible C² Smoothing Dichotomy
 #check @Billiards.Stadia.donnay_threshold_Qp
 #print axioms Billiards.Stadia.donnay_threshold_Qp
 
@@ -375,11 +375,32 @@ to verify zero `sorry`s and standard Lean 4 axioms only (`[propext, Classical.ch
 #check @Billiards.Stadia.donnay_threshold_Q4
 #print axioms Billiards.Stadia.donnay_threshold_Q4
 
+#check @Billiards.Stadia.qpDerivNum_pos
+#print axioms Billiards.Stadia.qpDerivNum_pos
+
+#check @Billiards.Stadia.donnay_Qp_admissibility_identity
+#print axioms Billiards.Stadia.donnay_Qp_admissibility_identity
+
 #check @Billiards.Stadia.phiCpDenom_pos
 #print axioms Billiards.Stadia.phiCpDenom_pos
 
 #check @Billiards.Stadia.donnay_collapse_Cp_endpoints
 #print axioms Billiards.Stadia.donnay_collapse_Cp_endpoints
+
+#check @Billiards.Stadia.donnay_Cp_admissibility_identity
+#print axioms Billiards.Stadia.donnay_Cp_admissibility_identity
+
+#check @Billiards.Stadia.donnay_Cp_admissible_iff
+#print axioms Billiards.Stadia.donnay_Cp_admissible_iff
+
+#check @Billiards.Stadia.donnay_C3_always_admissible
+#print axioms Billiards.Stadia.donnay_C3_always_admissible
+
+#check @Billiards.Stadia.donnay_C4_admissible_iff
+#print axioms Billiards.Stadia.donnay_C4_admissible_iff
+
+#check @Billiards.Stadia.donnay_C4_a1_inadmissible
+#print axioms Billiards.Stadia.donnay_C4_a1_inadmissible
 
 -- ============================================================================
 -- Part V: Strictly Convex C^ω Quartic Ovals & Certified Wojtkowski Cones
