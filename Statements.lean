@@ -518,3 +518,123 @@ to verify zero `sorry`s and standard Lean 4 axioms only (`[propext, Classical.ch
 
 #check @Billiards.Horseshoe.E2_13_edges_wojtkowski_certified
 #print axioms Billiards.Horseshoe.E2_13_edges_wojtkowski_certified
+
+-- ============================================================================
+-- Part VII: Rational Confocal Elliptical Billiards, Full 2-Torsion Collapse & Congruent Numbers
+-- ============================================================================
+
+-- Module 1: Split Weierstrass Elliptic Curves over Q
+#check @Billiards.PonceletArithmetic.SplitCurve.Point.double_T1
+#print axioms Billiards.PonceletArithmetic.SplitCurve.Point.double_T1
+
+#check @Billiards.PonceletArithmetic.SplitCurve.Point.double_T2
+#print axioms Billiards.PonceletArithmetic.SplitCurve.Point.double_T2
+
+#check @Billiards.PonceletArithmetic.SplitCurve.Point.double_T3
+#print axioms Billiards.PonceletArithmetic.SplitCurve.Point.double_T3
+
+#check @Billiards.PonceletArithmetic.SplitCurve.Point.double_eq_T1_iff
+#print axioms Billiards.PonceletArithmetic.SplitCurve.Point.double_eq_T1_iff
+
+#check @Billiards.PonceletArithmetic.SplitCurve.Point.double_eq_T2_iff
+#print axioms Billiards.PonceletArithmetic.SplitCurve.Point.double_eq_T2_iff
+
+#check @Billiards.PonceletArithmetic.SplitCurve.Point.double_eq_T3_iff
+#print axioms Billiards.PonceletArithmetic.SplitCurve.Point.double_eq_T3_iff
+
+-- Theorem 1: Quadratic-Twist Full-2-Torsion Reduction & Confocal Duality Involution
+#check @Billiards.PonceletArithmetic.ConfocalParams.full_two_torsion
+#print axioms Billiards.PonceletArithmetic.ConfocalParams.full_two_torsion
+
+#check @Billiards.PonceletArithmetic.ConfocalParams.confocalDual_involutive
+#print axioms Billiards.PonceletArithmetic.ConfocalParams.confocalDual_involutive
+
+#check @Billiards.PonceletArithmetic.ConfocalParams.confocalDual_elliptic_iff
+#print axioms Billiards.PonceletArithmetic.ConfocalParams.confocalDual_elliptic_iff
+
+#check @Billiards.PonceletArithmetic.ConfocalParams.dualIso_P0
+#print axioms Billiards.PonceletArithmetic.ConfocalParams.dualIso_P0
+
+#check @Billiards.PonceletArithmetic.ConfocalParams.dualIso_T_lam
+#print axioms Billiards.PonceletArithmetic.ConfocalParams.dualIso_T_lam
+
+#check @Billiards.PonceletArithmetic.ConfocalParams.dualIso_T_1
+#print axioms Billiards.PonceletArithmetic.ConfocalParams.dualIso_T_1
+
+-- Theorem 3: Exact Doubling Identities, All 8 Rational Parametrizations & T_{a²} Impossibilities
+#check @Billiards.PonceletArithmetic.double_P0_U_sub_Dlam
+#print axioms Billiards.PonceletArithmetic.double_P0_U_sub_Dlam
+
+#check @Billiards.PonceletArithmetic.double_P0_x_sub_lam
+#print axioms Billiards.PonceletArithmetic.double_P0_x_sub_lam
+
+#check @Billiards.PonceletArithmetic.N3_ell_closure
+#print axioms Billiards.PonceletArithmetic.N3_ell_closure
+
+#check @Billiards.PonceletArithmetic.N4_ell_closure
+#print axioms Billiards.PonceletArithmetic.N4_ell_closure
+
+#check @Billiards.PonceletArithmetic.N4_hyp_closure
+#print axioms Billiards.PonceletArithmetic.N4_hyp_closure
+
+#check @Billiards.PonceletArithmetic.N6_ell_closure
+#print axioms Billiards.PonceletArithmetic.N6_ell_closure
+
+#check @Billiards.PonceletArithmetic.N6_hyp1_closure
+#print axioms Billiards.PonceletArithmetic.N6_hyp1_closure
+
+#check @Billiards.PonceletArithmetic.N6_hyp2_closure
+#print axioms Billiards.PonceletArithmetic.N6_hyp2_closure
+
+#check @Billiards.PonceletArithmetic.N8_ell_closure
+#print axioms Billiards.PonceletArithmetic.N8_ell_closure
+
+#check @Billiards.PonceletArithmetic.N8_hyp_closure
+#print axioms Billiards.PonceletArithmetic.N8_hyp_closure
+
+#check @Billiards.PonceletArithmetic.no_Ta2_branch_2
+#print axioms Billiards.PonceletArithmetic.no_Ta2_branch_2
+
+#check @Billiards.PonceletArithmetic.no_Ta2_branch_3
+#print axioms Billiards.PonceletArithmetic.no_Ta2_branch_3
+
+#check @Billiards.PonceletArithmetic.no_Ta2_branch_4
+#print axioms Billiards.PonceletArithmetic.no_Ta2_branch_4
+
+-- Theorem 4 & Corollary 4.2: Congruent Numbers ↔ j = 1728 Confocal Billiards & E_{√2} Uniqueness
+#check @Billiards.PonceletArithmetic.billiard_to_right_triangle_area
+#print axioms Billiards.PonceletArithmetic.billiard_to_right_triangle_area
+
+#check @Billiards.PonceletArithmetic.right_triangle_to_billiard
+#print axioms Billiards.PonceletArithmetic.right_triangle_to_billiard
+
+#check @Billiards.PonceletArithmetic.elliptic_billiard_iso_congruent_curve
+#print axioms Billiards.PonceletArithmetic.elliptic_billiard_iso_congruent_curve
+
+#check @Billiards.PonceletArithmetic.confocalDual_hyperbolicMidpoint
+#print axioms Billiards.PonceletArithmetic.confocalDual_hyperbolicMidpoint
+
+#check @Billiards.PonceletArithmetic.midpoint_billiard_aperiodic
+#print axioms Billiards.PonceletArithmetic.midpoint_billiard_aperiodic
+
+#check @Billiards.PonceletArithmetic.quartic_N8_ell_sqrt2_no_rat_root
+#print axioms Billiards.PonceletArithmetic.quartic_N8_ell_sqrt2_no_rat_root
+
+#check @Billiards.PonceletArithmetic.quartic_N8_hyp_sqrt2_no_rat_root
+#print axioms Billiards.PonceletArithmetic.quartic_N8_hyp_sqrt2_no_rat_root
+
+#check @Billiards.PonceletArithmetic.unique_periodic_on_sqrt2
+#print axioms Billiards.PonceletArithmetic.unique_periodic_on_sqrt2
+
+-- Theorem 2 & Theorem 5: Mazur Full-2-Torsion Period Collapse & Elementary X₁(2, 10) Reduction
+#check @Billiards.PonceletArithmetic.confocal_period_collapse
+#print axioms Billiards.PonceletArithmetic.confocal_period_collapse
+
+#check @Billiards.PonceletArithmetic.tate_cubic_factor
+#print axioms Billiards.PonceletArithmetic.tate_cubic_factor
+
+#check @Billiards.PonceletArithmetic.tate_X1_2_10_identity
+#print axioms Billiards.PonceletArithmetic.tate_X1_2_10_identity
+
+#check @Billiards.PonceletArithmetic.tate_full_two_torsion_impossible
+#print axioms Billiards.PonceletArithmetic.tate_full_two_torsion_impossible

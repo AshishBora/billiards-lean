@@ -1,6 +1,6 @@
 # `billiards-lean`
 
-Zero-dependency Lean 4 (`v4.23.0`) formalization of six mathematical billiards theories:
+Zero-dependency Lean 4 (`v4.23.0`) formalization of seven mathematical billiards theories:
 
 - **Part I — Toric Combinatorial Refraction Billiards** (`Billiards/ToricRefraction/`): complete
   resolution and disproofs of open conjectures on ensnaring and revolutionary toric refraction graphs
@@ -41,6 +41,15 @@ Zero-dependency Lean 4 (`v4.23.0`) formalization of six mathematical billiards t
   entropy bound $h_{\mathrm{top}} \ge \ln(1897/1000) > 0.6402$ and exponential periodic-orbit
   growth, exact algebraic Wojtkowski quadratic-form expansion, and 832-box certification of
   all 13 canonical edges proving uniform Lyapunov exponent $\lambda(x) \ge \ln(5/4) > 0.2231$.
+- **Part VII — Rational Confocal Elliptical Billiards, Full 2-Torsion Collapse & Congruent Numbers**
+  (`Billiards/PonceletArithmetic/`): zero-dependency split Weierstrass elliptic curves over $\mathbb{Q}$,
+  exact quadratic-twist full-2-torsion reduction and confocal duality involution
+  $\Phi(a^2, \lambda) = (a^2/\lambda, 1/\lambda)$ with $\mathbb{Q}$-isomorphism $(U/\lambda^4, V/\lambda^6)$,
+  complete genus-0 rational parametrizations of all 8 allowed $(N, \text{caustic}, \text{2-torsion target})$
+  branches for $N \in \{3, 4, 6, 8\}$ and impossibility of all three $T_{a^2}$-branches,
+  exact bidirectional equivalence between congruent numbers and $j = 1728$ midpoint confocal billiards
+  plus uniqueness of $\lambda = 2/3$ on $E_{\sqrt{2}}$, and sharp period collapse via explicit
+  Mazur full-2-torsion and $X_1(2, 10)$ discriminant polynomial identity hypotheses.
 
 ---
 
@@ -259,6 +268,44 @@ Zero-dependency Lean 4 (`v4.23.0`) formalization of six mathematical billiards t
       (`wojtkowski_quad_expansion_lemma`) and kernel-verified certification of all 13 canonical
       edge types at $m = 8$ (832 boxes total, `E2_13_edges_wojtkowski_certified`) proving
       $Q_{n+1}/Q_n \ge 25/16 = (5/4)^2$ ($\lambda(x) \ge \ln(5/4) > 0.22314$).
+
+---
+
+### Part VII: Rational Confocal Elliptical Billiards, Full 2-Torsion Collapse & Congruent Numbers (`Billiards/PonceletArithmetic/`)
+
+29. **`Billiards/PonceletArithmetic/Weierstrass.lean`** — **Split Weierstrass Elliptic Curves over $\mathbb{Q}$:**
+    - `SplitCurve` ($V^2 = (U - e_1)(U - e_2)(U - e_3)$ with distinct roots), `Point`, exact
+      chord-and-tangent `neg`, `double`, `add`, and binary `smul`.
+    - Explicit 2-torsion points `T1`, `T2`, `T3` (`double_T1`, `double_T2`, `double_T3`) and exact
+      doubling-to-2-torsion criteria (`double_eq_T1_iff`, `double_eq_T2_iff`, `double_eq_T3_iff`).
+30. **`Billiards/PonceletArithmetic/BilliardTwist.lean`** — **Theorem 1 (Quadratic-Twist Full-2-Torsion Reduction & Confocal Duality):**
+    - `ConfocalParams`, `twistedCurve` ($D = -a^2\lambda$), rational shift point
+      `P0_tilde = (0, D²)`, and full $\mathbb{Q}$-rational 2-torsion (`full_two_torsion`).
+    - Confocal duality involution `confocalDual` (`confocalDual_involutive`,
+      `confocalDual_elliptic_iff`) and explicit $\mathbb{Q}$-isomorphism $(U/\lambda^4, V/\lambda^6)$
+      fixing $\widetilde{P}_0$ and swapping $\widetilde{T}_\lambda \leftrightarrow \widetilde{T}_1$
+      (`dualIso_P0`, `dualIso_T_lam`, `dualIso_T_1`).
+31. **`Billiards/PonceletArithmetic/PeriodParametrizations.lean`** — **Theorem 3 (All 8 Genus-0 Rational Parametrizations & $T_{a^2}$-Branch Impossibilities):**
+    - Exact doubling coordinate shifts (`double_P0_U_sub_Dlam`, `double_P0_x_sub_lam`).
+    - Complete group-law closure proofs for all 8 rational families (`N3_ell_closure`,
+      `N4_ell_closure`, `N4_hyp_closure`, `N6_ell_closure`, `N6_hyp1_closure`, `N6_hyp2_closure`,
+      `N8_ell_closure`, `N8_hyp_closure`), impossibility of all three $T_{a^2}$-branches
+      (`no_Ta2_branch_2`, `no_Ta2_branch_3`, `no_Ta2_branch_4`), and kernel-checked concrete
+      witnesses for all 8 branches.
+32. **`Billiards/PonceletArithmetic/CongruentNumber.lean`** — **Theorem 4 & Corollary 4.2 (Congruent Numbers $\leftrightarrow$ $j = 1728$ Confocal Billiards & $E_{\sqrt{2}}$ Uniqueness):**
+    - `billiard_to_right_triangle_area`, `right_triangle_to_billiard`, explicit $\mathbb{Q}$-isomorphism
+      with $E_n$ (`elliptic_billiard_iso_congruent_curve`), $\Phi$-dual hyperbolic midpoint caustic
+      (`confocalDual_hyperbolicMidpoint`), and universal aperiodicity conditional on
+      `CongruentCurveTorsionBound` (`midpoint_billiard_aperiodic`).
+    - Complete classification on $E_{\sqrt{2}}$ (`unique_periodic_on_sqrt2`) via `Q.sq_ne_two`,
+      `Q.sq_ne_three`, and exact Rational Root Theorem checks (`quartic_N8_ell_sqrt2_no_rat_root`,
+      `quartic_N8_hyp_sqrt2_no_rat_root`), plus concrete witnesses for $D = 5, 6, 7, 30$.
+33. **`Billiards/PonceletArithmetic/MazurCollapse.lean`** — **Theorem 2 & Theorem 5 (Mazur Full-2-Torsion Collapse & Elementary $X_1(2, 10)$ Reduction):**
+    - `confocal_period_collapse`: sharp collapse to $N \in \{3, 4, 6, 8\}$ (and $\{4, 6, 8\}$ for
+      hyperbolic caustics) conditional on explicit `MazurFullTwoTorsionBound` hypothesis.
+    - Unconditional Tate normal form factorization (`tate_cubic_factor`) and exact $X_1(2, 10)$
+      discriminant polynomial identity (`tate_X1_2_10_identity`), reducing $N \in \{5, 10\}$
+      impossibility to explicit `X1_2_10_rank0` (`tate_full_two_torsion_impossible`).
 
 ---
 
